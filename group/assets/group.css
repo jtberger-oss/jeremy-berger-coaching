@@ -1,0 +1,34 @@
+/* Men's Group 2027 page: transitions and responsive rules. Pairs with site.css. */
+.g-fade{transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1),visibility .5s}
+.g-fill{transition:width .7s cubic-bezier(.2,.7,.2,1),height .7s cubic-bezier(.2,.7,.2,1),background .3s ease}
+.g-open{transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}
+.g-open>*{overflow:hidden;min-height:0}
+.g-tab{transition:color .25s ease,opacity .25s ease,background .25s ease,border-color .25s ease,transform .25s ease}
+.g-tab:hover{opacity:1!important}
+.g-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s ease,background .3s ease,box-shadow .35s ease}
+.g-card:hover{border-color:var(--ink)!important}
+.g-rot{display:inline-block;transition:transform .35s ease}
+.g-scroll{scrollbar-width:none}
+.g-scroll::-webkit-scrollbar{display:none}
+@container jb (max-width:820px){
+  .g-two>*{flex-basis:100%!important}
+  .g-railsum{display:none!important}
+  .g-railbtn{padding:14px 8px 16px 0!important}
+  .g-railttl{font-size:15px!important}
+  .g-panel{flex-direction:column!important;gap:20px!important}
+  .g-cards{overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1 * clamp(20px,5cqi,72px));padding-right:clamp(20px,5cqi,72px)}
+  .g-cards>*{flex:0 0 82%!important;scroll-snap-align:start}
+  .g-hide-sm{display:none!important}
+}
+@container jb (max-width:560px){
+  .g-pricebig{font-size:52px!important}
+  .g-h1{font-size:44px!important}
+}
+@media(prefers-reduced-motion:reduce){.g-fade,.g-fill,.g-open,.g-card,.g-rot{transition:none!important}}
+.g-field{transition:border-color .2s ease,box-shadow .2s ease}
+.g-field:focus{outline:none;border-color:var(--sun)!important;box-shadow:0 0 0 3px rgba(243,238,229,.18)}
+.g-field::placeholder{color:#8C8170}
+@container jb (max-width:820px){.g-callgrid{flex-direction:column!important}}
+@keyframes gpulse{0%{box-shadow:0 0 0 0 rgba(138,100,40,.5)}70%{box-shadow:0 0 0 9px rgba(138,100,40,0)}100%{box-shadow:0 0 0 0 rgba(138,100,40,0)}}
+.g-pulse{animation:gpulse 2.4s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.g-pulse{animation:none}}
